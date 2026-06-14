@@ -1,93 +1,300 @@
-# projet-kotbihousing
+# KotbiHousing - Plateforme de Gestion de Logements
 
+Une application web complète pour la gestion et la location de logements. Cette plateforme permet aux utilisateurs de parcourir, rechercher et réserver des logements avec une interface intuitive et un backend sécurisé.
 
+## 🎯 Fonctionnalités
 
-## Getting started
+- ✅ **Authentification sécurisée** avec JWT
+- ✅ **Gestion des utilisateurs** (inscription, connexion, profil)
+- ✅ **Catalogue de logements** avec recherche et filtres
+- ✅ **Réservation de logements**
+- ✅ **Tableau de bord utilisateur**
+- ✅ **Interface responsive** (mobile-friendly)
+- ✅ **API REST** bien documentée
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## 🏗️ Architecture
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+Le projet est structuré en trois couches :
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/kotbihousing-devops/projet-kotbihousing.git
-git branch -M main
-git push -uf origin main
+projet-kotbihousing/
+├── backend/          # API Spring Boot
+├── frontend/         # Interface React
+├── BD/              # Scripts de base de données
+└── docker-compose.yml # Orchestration des services
 ```
 
-## Integrate with your tools
+### Stack Technologique
 
-* [Set up project integrations](https://gitlab.com/kotbihousing-devops/projet-kotbihousing/-/settings/integrations)
+**Frontend:**
+- React 19.2.5
+- Vite (bundler moderne)
+- React Router DOM (navigation)
+- Axios (requêtes HTTP)
+- Lucide React (icônes)
 
-## Collaborate with your team
+**Backend:**
+- Spring Boot 3.4.5
+- Java 17
+- Spring Security
+- JWT (authentification)
+- JPA/Hibernate (ORM)
+- MySQL 8.0
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+**Infrastructure:**
+- Docker & Docker Compose
+- MySQL (base de données)
 
-## Test and Deploy
+## 📋 Prérequis
 
-Use the built-in continuous integration in GitLab.
+Avant de commencer, assurez-vous d'avoir installé :
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+- **Docker** et **Docker Compose** ([Installation Docker](https://docs.docker.com/get-docker/))
+- **Node.js 16+** (pour le développement frontend)
+- **Java 17+** (pour le développement backend)
+- **Maven** (pour le développement backend)
+- **Git**
 
-***
+## 🚀 Installation et Démarrage Rapide
 
-# Editing this README
+### Option 1: Avec Docker Compose (Recommandé)
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+1. **Cloner le repository**
+```bash
+git clone https://github.com/khadijaourahou/projet-kotbihousing.git
+cd projet-kotbihousing
+```
 
-## Suggestions for a good README
+2. **Lancer l'application complète**
+```bash
+docker-compose up -d
+```
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+3. **Accéder aux services**
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:8080
+- Base de données: localhost:3307
 
-## Name
-Choose a self-explaining name for your project.
+### Option 2: Démarrage Manuel
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+#### Backend
+```bash
+cd backend
+mvn clean install
+mvn spring-boot:run
+```
+Le backend démarre sur `http://localhost:8080`
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+#### Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Le frontend démarre sur `http://localhost:5173`
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+#### Base de Données
+```bash
+# Importer le schéma
+mysql -u root -p < BD/rooms_db.sql
+```
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## 💻 Développement
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### Frontend
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+```bash
+cd frontend
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+# Installation des dépendances
+npm install
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+# Développement en mode watch
+npm run dev
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+# Build production
+npm run build
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+# Vérification avec linter
+npm run lint
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+# Preview build
+npm run preview
+```
 
-## License
-For open source projects, say how it is licensed.
+### Backend
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+```bash
+cd backend
+
+# Compilation
+mvn clean compile
+
+# Tests
+mvn test
+
+# Build
+mvn clean package
+
+# Exécution
+mvn spring-boot:run
+```
+
+## 📡 API
+
+Le backend fournit une API REST sécurisée avec les endpoints principaux :
+
+### Authentification
+- `POST /api/auth/register` - Inscription
+- `POST /api/auth/login` - Connexion
+- `POST /api/auth/logout` - Déconnexion
+
+### Logements
+- `GET /api/rooms` - Liste tous les logements
+- `GET /api/rooms/{id}` - Détails d'un logement
+- `POST /api/rooms` - Créer un logement (admin)
+- `PUT /api/rooms/{id}` - Modifier un logement (admin)
+- `DELETE /api/rooms/{id}` - Supprimer un logement (admin)
+
+### Réservations
+- `GET /api/reservations` - Mes réservations
+- `POST /api/reservations` - Créer une réservation
+- `PUT /api/reservations/{id}` - Modifier une réservation
+- `DELETE /api/reservations/{id}` - Annuler une réservation
+
+> Toutes les requêtes doivent inclure le token JWT dans le header `Authorization: Bearer <token>`
+
+## 🗄️ Base de Données
+
+Le schéma de base de données est situé dans `BD/rooms_db.sql` et inclut les tables principales :
+
+- `users` - Utilisateurs et authentification
+- `rooms` - Catalogue de logements
+- `reservations` - Réservations d'utilisateurs
+- `categories` - Catégories de logements
+
+## 🔐 Configuration de Sécurité
+
+### Variables d'Environnement (Backend)
+
+```properties
+SPRING_DATASOURCE_URL=jdbc:mysql://db:3306/rooms_db
+SPRING_DATASOURCE_USERNAME=root
+SPRING_DATASOURCE_PASSWORD=root
+SPRING_JPA_HIBERNATE_DDL_AUTO=update
+JWT_SECRET=votre_clé_secrète_jwt
+JWT_EXPIRATION=86400000
+```
+
+## 📦 Déploiement
+
+### Déploiement avec Docker
+
+```bash
+# Build des images
+docker-compose build
+
+# Démarrage en production
+docker-compose up -d
+
+# Vérifier les logs
+docker-compose logs -f
+
+# Arrêter l'application
+docker-compose down
+```
+
+### À Distance (Azure, AWS, Heroku, etc.)
+
+Consultez la documentation spécifique de votre plateforme cloud.
+
+## 🐛 Dépannage
+
+### La base de données ne démarre pas
+```bash
+# Vérifier les volumes Docker
+docker volume ls
+docker volume inspect kotbihousing-mysql-data
+
+# Nettoyer et redémarrer
+docker-compose down -v
+docker-compose up -d
+```
+
+### Erreurs de connexion au backend
+- Vérifier que le backend écoute sur le port 8080
+- Vérifier la connexion base de données : `docker-compose logs backend`
+- Vérifier l'URL API dans le frontend
+
+### Frontend ne charge pas
+- Nettoyer le cache : `npm run build && npm run preview`
+- Vérifier les dépendances : `npm install`
+
+## 📝 Scripts Utiles
+
+```bash
+# Démarrage complet
+docker-compose up -d
+
+# Arrêt gracieux
+docker-compose down
+
+# Logs temps réel
+docker-compose logs -f
+
+# Redémarrer un service spécifique
+docker-compose restart backend
+
+# Réinitialiser la base de données
+docker-compose down -v && docker-compose up -d
+```
+
+## 🤝 Contribution
+
+Les contributions sont bienvenues ! Pour contribuer :
+
+1. **Fork** le repository
+2. Créer une branche (`git checkout -b feature/ma-feature`)
+3. Commiter vos changements (`git commit -m 'Ajouter ma-feature'`)
+4. Pousser vers la branche (`git push origin feature/ma-feature`)
+5. Ouvrir une **Pull Request**
+
+### Directives de code
+- Suivre le style de code existant
+- Ajouter des tests pour les nouvelles fonctionnalités
+- Mettre à jour la documentation si nécessaire
+- Vérifier que le lint passe : `npm run lint`
+
+## 📄 Licence
+
+Ce projet est sous licence MIT. Voir le fichier [LICENSE](LICENSE) pour plus de détails.
+
+## 👨‍💻 Auteurs
+
+- OURAHOU KHADIJA otre Nom - Initial work
+- CHARIF CHAIMA - Initial work
+- HATTI ASMAA - Initial work
+- ELFADIL HANANE - Initial work
+- ROUIGUI SAMIA- Initial work
+
+## 📞 Support
+
+Pour toute question ou problème :
+- Ouvrir une **Issue** sur GitHub
+- Consulter la documentation existante
+- Contacter l'équipe de développement
+
+## 🗺️ Roadmap
+
+- [ ] Système de notifications par email
+- [ ] Intégration paiement (Stripe, PayPal)
+- [ ] Avis et notes des utilisateurs
+- [ ] Chat entre propriétaire et locataire
+- [ ] Application mobile (React Native)
+- [ ] Tableau de bord admin avancé
+- [ ] Analytics et rapports
+
+---
+
+**Dernière mise à jour:** Juin 2026  
+**Statut:** En développement actif ✅
